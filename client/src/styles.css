@@ -1,0 +1,109 @@
+:root {
+  --ink: #1d1a1b;
+  --muted: #6a6164;
+  --line: #ddd5d7;
+  --soft: #f6f2f3;
+  --wine: #7a1f35;
+  --gold: #a86a00;
+  --red: #b3261e;
+  --radius: 4px;
+  --serif: Charter, 'Bitstream Charter', Cambria, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 'Helvetica Neue', Helvetica, 'Segoe UI', Roboto, Arial, sans-serif; }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+h1, h2 { margin: 0; font-family: var(--serif); line-height: 1.2; overflow-wrap: anywhere; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.3rem; }
+p { margin: 0.35rem 0; overflow-wrap: anywhere; }
+a { color: var(--wine); }
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover { text-decoration: underline; }
+
+.container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+.page { padding-top: 2rem; padding-bottom: 3rem; }
+.narrow { max-width: 620px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+footer.container { padding-top: 1rem; padding-bottom: 1.5rem; }
+
+.header { border-bottom: 3px solid var(--wine); }
+.header .container { display: flex; flex-wrap: wrap; gap: 0 1.25rem; justify-content: space-between; align-items: center; min-height: 62px; }
+.logo { font: 700 1.6rem var(--serif); color: var(--wine); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; }
+nav a { padding: 0.6rem 0; color: var(--ink); text-decoration: none; }
+nav a.active { color: var(--wine); font-weight: 700; }
+
+input, select, textarea, button { font: inherit; color: inherit; }
+input:not([type='checkbox'], [type='radio']), select, textarea { width: 100%; min-height: 44px; padding: 0.5rem 0.7rem; border: 1px solid #a89ca0; border-radius: var(--radius); background: #fff; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.4rem 1rem; border: 1px solid var(--wine); border-radius: var(--radius); background: #fff; color: var(--wine); font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--wine); color: #fff; }
+.btn:disabled { opacity: 0.6; }
+.full { width: 100%; }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; }
+.text-btn { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.liked { color: var(--wine); }
+.danger { color: var(--red); }
+
+.panel { margin-top: 1.25rem; padding: 1.25rem; background: var(--soft); border-radius: var(--radius); }
+.panel label:not(.star-input label) { display: grid; gap: 0.3rem; margin: 0 0 1rem; font-weight: 600; font-size: 0.95rem; }
+.panel input, .panel select, .panel textarea { font-weight: 400; }
+.auth { max-width: 450px; }
+.auth h1 { margin-bottom: 1rem; }
+.center-text { text-align: center; }
+.alert-error { padding: 0.6rem 0.8rem; background: #fbeae9; color: var(--red); border-radius: var(--radius); }
+.intro { font-size: 1.1rem; margin-bottom: 1rem; }
+.note { padding: 0.7rem 0.9rem; background: var(--soft); }
+.empty { padding: 3rem 0; text-align: center; color: var(--muted); }
+
+.tabs { display: flex; gap: 1.5rem; margin-top: 0.75rem; border-bottom: 1px solid var(--line); }
+.tabs button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; }
+.tabs .active { border-color: var(--wine); font-weight: 700; }
+
+.cover { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--soft); border: 1px solid var(--line); }
+.cover-text { padding: 0.6rem; background: var(--wine); color: #fff; font: 700 0.95rem/1.25 var(--serif); overflow: hidden; overflow-wrap: anywhere; }
+
+.reco { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.with-cover { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1.25rem; }
+.reason { margin: 0 0 0.35rem; color: var(--wine); font-size: 0.9rem; }
+.reco-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.6rem; }
+.reco-text { white-space: pre-line; }
+.reco-actions { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.comments { padding: 0.75rem 1rem; background: var(--soft); }
+.comment { display: flex; justify-content: space-between; align-items: center; }
+.comments form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+
+.stars, .star-input { color: var(--gold); }
+.stars { display: inline-flex; }
+.on path { fill: currentColor; }
+.star-input { display: flex; margin: 1rem 0; padding: 0; border: 0; }
+.star-input legend { color: var(--ink); font-weight: 600; }
+.star-input label { position: relative; padding: 0.4rem; }
+.star-input input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.star-input label:focus-within { outline: 2px solid var(--wine); }
+
+.search { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 0.6rem; margin: 1.25rem 0; }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.results li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 1rem; }
+.results .btn { margin-top: 0.4rem; }
+
+.book { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 2rem; }
+.average { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.description { white-space: pre-line; }
+.section-title { margin-top: 2.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+.profile-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.genres { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 1.25rem 0 0; padding: 1rem; border: 1px solid var(--line); }
+.genres legend { font-weight: 700; padding: 0 0.4rem; }
+.genres label { display: flex; align-items: center; gap: 0.5rem; min-height: 40px; }
+.genres input { width: 18px; height: 18px; accent-color: var(--wine); }
+
+@media (max-width: 640px) {
+  .with-cover { grid-template-columns: 84px minmax(0, 1fr); gap: 1rem; }
+  .book { grid-template-columns: minmax(0, 1fr); }
+  .book .cover { max-width: 190px; }
+  .search { grid-template-columns: minmax(0, 1fr); }
+}
