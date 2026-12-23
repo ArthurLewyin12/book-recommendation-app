@@ -2,6 +2,8 @@
 
 My lab phase project "Book Recommendation App", built with the MERN stack (MongoDB, Express, React, Node.js). "Rayon" means shelf in French. People recommend books they liked, and each user gets a personal feed.
 
+**Live app:** https://book-recommendation-app-pied.vercel.app
+
 ![Books for you](docs/feed.jpg)
 
 ![Search with Open Library](docs/search.jpg)
